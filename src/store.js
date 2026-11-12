@@ -28,7 +28,7 @@ export function scrollToId(id) {
   else el.scrollIntoView({ behavior: 'smooth' })
 }
 
-// Layout mode shared with the 3D scene (portrait stacks words vertically, etc).
+// Layout mode shared with the 3D scene (portrait uses its own camera shots).
 export const view = { portrait: false }
 
 // Fires once the 3D scene has its assets and has rendered.
@@ -44,8 +44,3 @@ export function markSceneReady() {
   sceneState.ready = true
   readyListeners.forEach((fn) => fn())
 }
-
-// Characters typed on the physical keyboard, for the hero echo.
-const typeListeners = new Set()
-export const onType = (fn) => (typeListeners.add(fn), () => typeListeners.delete(fn))
-export const emitType = (ch) => typeListeners.forEach((fn) => fn(ch))

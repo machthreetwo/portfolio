@@ -1,44 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { content } from '../content'
-import { onStory, onType, scrollToId } from '../store'
+import { onStory, scrollToId } from '../store'
 import { fade } from '../lib/timeline'
-import { PANELS, typedCount, wordIndexAt } from '../three/story'
-
-// Stage names for the HUD, keyed by where each one starts.
-const STAGES = [
-  [0, 'Standby'],
-  [0.14, 'Input'],
-  [0.3125, 'Supersonic'], // Mach 1.00
-  [0.4, 'Teardown'],
-  [0.57, 'Toolkit'],
-  [0.93, 'Cruise'],
-]
-const pad = (n) => String(n).padStart(2, '0')
+import { CEILING_M, MACH_MAX, PANELS, STAGES } from '../three/story'
 
 // Fixed text panels over the canvas. Opacity is driven imperatively from the
 // same damped progress the 3D scene uses, so text and motion stay locked.
 export default function Overlay() {
+  const root = useRef()
   const panels = useRef({})
-  const typed = useRef()
-  const wordNum = useRef()
-  const wordNote = useRef()
   const bar = useRef()
   const mach = useRef()
+  const alt = useRef()
   const stage = useRef()
   const hud = useRef()
   const shock = useRef()
-  const echo = useRef()
-  const canHover = typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches
-
-  // Echo whatever is typed on the physical keyboard under the hero.
-  useEffect(() => {
-    let text = ''
-    return onType((ch) => {
-      text = ch === '\b' ? text.slice(0, -1) : (text + ch).slice(-24)
-      echo.current.textContent = text
-      echo.current.parentElement.classList.toggle('has-text', text.length > 0)
-    })
-  }, [])
 
   useEffect(() => {
     let last = -1
@@ -53,13 +29,13 @@ export default function Overlay() {
         el.style.transform = `translateY(${(1 - o) * 24}px)`
         el.style.visibility = o < 0.01 ? 'hidden' : 'visible'
       }
-      typed.current.textContent = content.typing.slice(0, typedCount(p))
-      const wi = wordIndexAt(p)
-      wordNum.current.textContent = `${pad(wi + 1)} / ${pad(content.skills.length)}`
-      wordNote.current.textContent = content.skills[wi].note
-      bar.current.style.transform = `scaleX(${Math.min(1, p)})`
-      const m = Math.min(1, p) * 3.2
+      const q = Math.min(1, Math.max(0, p))
+      bar.current.style.transform = `scaleX(${q})`
+      // Sky darkens from dusk at the runway to near-black at the ceiling.
+      root.current.parentElement.style.setProperty('--alt', q.toFixed(3))
+      const m = q * MACH_MAX
       mach.current.textContent = m.toFixed(2)
+      alt.current.textContent = Math.round((q * CEILING_M) / 10) * 10
       hud.current.classList.toggle('supersonic', m >= 1)
       // Breaking the sound barrier: fire the shock ring on the way up.
       if (lastMach < 1 && m >= 1) {
@@ -74,20 +50,28 @@ export default function Overlay() {
 
   const panel = (id) => ({ ref: (el) => (panels.current[id] = el), className: `panel panel-${id}` })
   const [first, ...rest] = content.name.split(' ')
+  const { origin, airframe, closing } = content
 
   return (
-    <div className="overlay">
+    <div className="overlay" ref={root}>
       <div className="progress" ref={bar} />
-
       <div className="shock" ref={shock} aria-hidden="true" />
 
       <div className="hud" ref={hud} aria-hidden="true">
-        <span className="hud-label">Mach</span>
-        <span className="hud-value" ref={mach}>
-          0.00
-        </span>
+        <div className="hud-cell">
+          <span className="hud-label">Mach</span>
+          <span className="hud-value" ref={mach}>
+            0.00
+          </span>
+        </div>
+        <div className="hud-cell">
+          <span className="hud-label">Alt · m</span>
+          <span className="hud-value small" ref={alt}>
+            0
+          </span>
+        </div>
         <span className="hud-stage" ref={stage}>
-          Standby
+          Take-off
         </span>
       </div>
 
@@ -97,57 +81,42 @@ export default function Overlay() {
           {content.status}
         </p>
         <h1>
-          {first}
-          <br />
-          <span className="outline">{rest.join(' ')}</span>
+          {first} <span className="hollow">{rest.join(' ')}</span>
         </h1>
         <p className="lede">{content.tagline}</p>
         <p className="eyebrow muted">{content.role}</p>
-        <p className="try">
-          <span className="try-hint">{canHover ? 'Try typing on your keyboard' : 'Tap the keys'}</span>
-          <span className="try-echo" ref={echo} />
-        </p>
+        <p className="scroll-cue">Scroll to climb</p>
       </section>
 
-      <section {...panel('typing')}>
-        <div className="terminal">
-          <span className="prompt">{content.handle} ~ $</span>
-          <span ref={typed} />
-          <span className="caret" />
-        </div>
+      <section {...panel('origin')}>
+        <p className="eyebrow">{origin.eyebrow}</p>
+        <h2>{origin.title}</h2>
+        <p className="lede">{origin.text}</p>
       </section>
 
-      <section {...panel('explode')}>
-        <p className="eyebrow">Anatomy of the stack</p>
-        <ol className="layers">
-          {content.layers.map((l, i) => (
-            <li key={l.title}>
-              <span className="layer-num">{pad(i + 1)}</span>
-              <div>
-                <h3>{l.title}</h3>
-                <p>{l.text}</p>
-              </div>
-            </li>
+      <section {...panel('airframe')}>
+        <p className="eyebrow">{airframe.eyebrow}</p>
+        <h2>{airframe.title}</h2>
+        <p className="lede">{airframe.text}</p>
+        <dl className="specs">
+          {airframe.specs.map(([k, v]) => (
+            <div key={k}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
           ))}
-        </ol>
-      </section>
-
-      <section {...panel('words')}>
-        <p className="eyebrow">
-          Toolkit <span className="counter" ref={wordNum} />
-        </p>
-        <p className="note" ref={wordNote} />
+        </dl>
       </section>
 
       <section {...panel('final')}>
-        <h2>
-          Built for speed.
+        <h2 className="big">
+          {closing[0]}
           <br />
-          <span className="outline">Shipped for real.</span>
+          <span className="hollow">{closing[1]}</span>
         </h2>
         <div className="actions">
-          <button className="btn primary" onClick={() => scrollToId('work')}>
-            See my work
+          <button className="btn primary" onClick={() => scrollToId('builds')}>
+            See what I'm building
           </button>
           <button className="btn" onClick={() => scrollToId('contact')}>
             Get in touch

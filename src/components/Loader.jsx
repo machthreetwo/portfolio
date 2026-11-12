@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { onSceneReady, scroller } from '../store'
 
-const LINES = ['Initialising flight systems', 'Loading keymap · 61 keys', 'Spooling engines', 'Ready for Mach 3.2']
+const LINES = ['Loading airframe · 19.75 m', 'Spooling R-15 engines', 'Afterburner lit', 'Cleared to Mach 3.2']
 const MIN_MS = 1400 // long enough to read, short enough not to annoy
 const MAX_MS = 8000 // never trap the page if WebGL is unavailable
 
