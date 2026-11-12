@@ -66,11 +66,11 @@ function Flagship({ f, index }) {
         {f.below.length > 0 && (
           <div className="berg">
             <p className="berg-surface">
-              <span className="berg-label">Surface</span>
+              <span className="berg-label">What you see</span>
               {f.surface}
             </p>
             <div className="waterline" aria-hidden="true" />
-            <p className="berg-label">Below it</p>
+            <p className="berg-label">What is underneath</p>
             <ol className="berg-list">
               {f.below.map(([title, text]) => (
                 <li key={title}>
@@ -90,10 +90,10 @@ export function Builds() {
   const ref = useReveal()
   return (
     <section id="builds" className="page" ref={ref}>
-      <p className="eyebrow reveal">Sector 01 · Current builds</p>
-      <h2 className="reveal">What I'm building now</h2>
+      <p className="eyebrow reveal">Current projects</p>
+      <h2 className="reveal">What I'm working on</h2>
       <p className="section-lede reveal">
-        Each one is shown the way it is actually built: the thin part you see on top, and everything it takes underneath.
+        For each project: what it does, and the work underneath that makes it run.
       </p>
       {content.flagships.map((f, i) => (
         <Flagship key={f.id} f={f} index={i} />
@@ -106,7 +106,7 @@ export function Method() {
   const ref = useReveal()
   return (
     <section id="method" className="page" ref={ref}>
-      <p className="eyebrow reveal">Sector 02 · Method</p>
+      <p className="eyebrow reveal">Approach</p>
       <h2 className="reveal">How I work</h2>
       <ol className="principles">
         {content.principles.map((p, i) => (
@@ -118,7 +118,7 @@ export function Method() {
         ))}
       </ol>
 
-      <p className="eyebrow muted reveal sub-eyebrow">Built by hand, to understand it</p>
+      <p className="eyebrow muted reveal sub-eyebrow">Things I built by hand to learn how they work</p>
       <ul className="rows">
         {content.fundamentals.map((f, i) => {
           const inner = (
@@ -149,8 +149,8 @@ export function Work() {
   const ref = useReveal()
   return (
     <section id="work" className="page" ref={ref}>
-      <p className="eyebrow reveal">Sector 03 · Shipped</p>
-      <h2 className="reveal">Earlier work</h2>
+      <p className="eyebrow reveal">Other projects</p>
+      <h2 className="reveal">More things I have built</h2>
       <div className="grid">
         {content.projects.map((p, i) => (
           <a
@@ -177,18 +177,16 @@ export function Work() {
 }
 
 export function Stack() {
-  // Rendered twice so the -50% loop is seamless.
-  const items = [...content.stack, ...content.stack]
+  const ref = useReveal()
   return (
-    <div className="ticker" aria-label={content.stack.join(', ')}>
-      <div className="ticker-track" aria-hidden="true">
-        {items.map((t, i) => (
-          <span key={i} className={i % 2 ? 'ticker-item alt' : 'ticker-item'}>
-            {t}
-          </span>
+    <section className="page page-tight" ref={ref}>
+      <p className="eyebrow reveal">Tools I use</p>
+      <ul className="tags tags-large reveal">
+        {content.stack.map((t) => (
+          <li key={t}>{t}</li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   )
 }
 
@@ -216,11 +214,7 @@ export function Contact() {
   return (
     <section id="contact" className="page contact" ref={ref}>
       <p className="eyebrow reveal">Contact</p>
-      <h2 className="big reveal">
-        Got a hard problem?
-        <br />
-        <span className="hollow">Send it over.</span>
-      </h2>
+      <h2 className="reveal">Get in touch</h2>
       {email ? (
         <a className="email" href={`mailto:${email}`}>
           {email}
@@ -243,7 +237,7 @@ export function Contact() {
         <span>
           © {new Date().getFullYear()} {content.name}
         </span>
-        <span>Mach 3.2 or nothing.</span>
+        <span>{content.handle}</span>
       </footer>
     </section>
   )

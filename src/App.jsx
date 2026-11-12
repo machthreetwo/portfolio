@@ -72,11 +72,8 @@ export default function App() {
           <span className="handle">{content.handle}</span>
         </button>
         <div>
-          <button onClick={() => scrollToId('builds')}>Builds</button>
-          <button onClick={() => scrollToId('method')}>Method</button>
-          <button className="nav-wide" onClick={() => scrollToId('work')}>
-            Work
-          </button>
+          <button onClick={() => scrollToId('builds')}>Projects</button>
+          <button onClick={() => scrollToId('method')}>Approach</button>
           <button onClick={() => scrollToId('contact')}>Contact</button>
         </div>
       </nav>

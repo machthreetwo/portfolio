@@ -2,31 +2,27 @@
 export const content = {
   name: 'Akash Kumar',
   handle: 'machthreetwo',
-  role: 'Applied ML · Systems · Agents',
-  tagline: 'I build ML systems from the first line up — the data pipeline, the model, the backend and the part nobody sees.',
-  status: 'Open to AI startup internships',
+  role: 'Machine learning · Backend · AI agents',
+  tagline: 'I build machine learning projects from the ground up: the data, the model and the software around it.',
 
   // Scroll story, panel 2.
   origin: {
-    eyebrow: 'Callsign',
-    title: 'Why machthreetwo',
-    text: 'The MiG-25 Foxbat was built around one number: Mach 3.2. Everything on the airframe exists to serve it. That is how I like to build — pick the hard target, then engineer every layer underneath until it holds.',
+    eyebrow: 'About the name',
+    title: 'Why “machthreetwo”?',
+    text: 'It comes from the MiG-25, a jet that could fly at Mach 3.2, more than three times the speed of sound. It is the aircraft you see on this page.',
   },
 
   // Scroll story, panel 3. The numbers are the ones the model is generated from.
   airframe: {
-    eyebrow: 'This aircraft',
-    title: 'Not a downloaded model',
-    text: 'I wrote the airframe as a Python script: stations, lofted rings and airfoil sections laid out from the MiG-25P’s published figures. No traced image, no asset store.',
+    eyebrow: 'About this 3D model',
+    title: 'I made the model myself',
+    text: 'It is not a downloaded file. I wrote a Python script that builds the aircraft in Blender from the real MiG-25’s measurements.',
     specs: [
       ['Length', '19.75 m'],
-      ['Span', '14.01 m'],
+      ['Wingspan', '14.01 m'],
       ['Wing sweep', '40°'],
-      ['Fin cant', '8°'],
     ],
   },
-
-  closing: ['Below the surface', 'is where I work.'],
 
   // The three large case studies. `surface` is what a user sees;
   // `below` is the engineering underneath it.
@@ -35,17 +31,17 @@ export const content = {
       id: 'pitwall',
       title: 'PitWall',
       kind: 'Motorsport · Simulation · ML',
-      status: 'In build',
+      status: 'In progress',
       summary:
-        'A race telemetry and strategy engine in Python. It simulates a Grand Prix lap by lap, streams car telemetry, scores pit strategies against each other and predicts tyre degradation.',
-      surface: 'A CLI and an API that answer one question: when do we pit?',
+        'A Formula 1 race simulator and strategy tool written in Python. It simulates a race lap by lap, reads car data as it comes in, compares pit-stop plans and predicts how fast tyres wear out.',
+      surface: 'You give it a race and it tells you the best lap to change tyres.',
       below: [
-        ['Tyre model', 'Compounds as abstract base classes with pace offset, degradation per lap and a cliff past tyre life. Strategies are scored on total race time, pit loss included.'],
-        ['Vectorised simulator', 'The whole field as one (cars × laps) NumPy array — lap times, positions by lap and gaps to the leader with no Python loops.'],
-        ['Streaming telemetry', 'Generator pipelines over a 10 Hz feed: rolling means, braking-zone detection and typed, frozen samples behind a Protocol.'],
-        ['Concurrency', 'Monte Carlo race outcomes fanned out across threads and processes; live car feeds merged with asyncio.'],
-        ['Prediction', 'A scikit-learn degradation model, linear baseline against a random forest, scored on held-out laps.'],
-        ['Storage and serving', 'Integer-millisecond timing end to end, a SQLite race database, a FastAPI service and a pytest suite per module.'],
+        ['Tyre model', 'Soft, medium and hard tyres each have their own speed, wear rate and lifespan. Every pit-stop plan is scored on total race time, including the time lost in the pit lane.'],
+        ['Fast simulator', 'All cars and all laps are calculated at once as a single NumPy array, instead of looping one lap at a time.'],
+        ['Live car data', 'Reads speed, throttle and brake data ten times a second, smooths it and finds the braking zones, using Python generators.'],
+        ['Running many races at once', 'Many simulated races run in parallel across threads and processes to estimate who is likely to win.'],
+        ['Tyre wear prediction', 'A scikit-learn model that predicts tyre wear, compared against a simple baseline and tested on laps it has not seen.'],
+        ['Database, API and tests', 'Races are saved in SQLite and served through a FastAPI web API. Every module has its own tests.'],
       ],
       tags: ['Python 3.12', 'NumPy', 'pandas', 'scikit-learn', 'asyncio', 'FastAPI', 'SQLite'],
       link: 'https://github.com/machthreetwo/pitWALL',
@@ -55,28 +51,28 @@ export const content = {
       id: 'engine',
       title: 'machthreetwo inference engine',
       kind: 'Systems · ML runtime',
-      status: 'Started Nov 2026',
+      status: 'Just started',
       summary:
-        'An inference engine written from scratch. Work began on 12 November 2026 — the design notes and benchmarks land here as they are built, not before.',
+        'A program that runs machine learning models, written from scratch. I started it in November 2026 and will add details here as it takes shape.',
       surface: null,
       below: [],
-      tags: ['From scratch', 'In progress'],
+      tags: ['From scratch'],
       link: null,
     },
     {
       id: 'app',
       title: 'machthreetwo',
       kind: 'Agents · Mobile · Postgres',
-      status: 'In daily use',
+      status: 'I use it every day',
       summary:
-        'My own command centre: tasks, notes and an applications tracker on Android. A scheduled agent drafts outreach through an HTTP API, and nothing is sent until I approve it on my phone.',
-      surface: 'An approval queue on my phone.',
+        'My personal Android app for tasks, notes and tracking job applications. An AI agent writes draft messages for me, and nothing is sent until I approve it on my phone.',
+      surface: 'A list of drafts on my phone, each with an approve button.',
       below: [
-        ['Two-layer approval guard', 'The API refuses any agent request that sets a pitch to approved. A database trigger refuses it again from the service role, so the agent cannot approve its own work even if it skips the API.'],
-        ['State machine in the database', 'Draft → pending → approved → sent. The agent may only mark sent on an approved item and can never edit an approved pitch.'],
-        ['Row-level security everywhere', 'Every table is restricted to the owner’s uid; the server-side key filters by owner on every query.'],
-        ['Audit trail', 'Each status change is written to a timeline by trigger, marked as me or agent.'],
-        ['Realtime and push', 'Supabase realtime into the app, FCM push for approvals, OTA updates for JS-only changes.'],
+        ['The agent cannot approve its own work', 'The API rejects any attempt by the agent to mark a draft as approved. The database rejects it a second time, in case the API is bypassed.'],
+        ['Fixed order of steps', 'Draft → waiting for approval → approved → sent. The agent can only send something I approved, and cannot edit it afterwards.'],
+        ['Private by default', 'Every database table only returns rows that belong to my account.'],
+        ['Full history', 'Every change is logged automatically and marked as made by me or by the agent.'],
+        ['Live updates', 'The app updates instantly and sends a notification when a draft is waiting.'],
       ],
       tags: ['Expo', 'Supabase', 'Postgres triggers', 'RLS', 'Next.js', 'zod'],
       link: null,
@@ -86,24 +82,24 @@ export const content = {
   // What I hold myself to. Each one points at evidence.
   principles: [
     {
-      title: 'From scratch first',
-      text: 'Before I reach for a framework I build the small version by hand. Gradient descent before scikit-learn, a single neuron before PyTorch, a hybrid retriever before a RAG library.',
+      title: 'I build it by hand first',
+      text: 'Before using a library, I write a small version myself so I know how it works. For example, I coded linear regression by hand before using scikit-learn.',
     },
     {
-      title: 'The nine-tenths below',
-      text: 'A demo is the tip. Data cleaning, leak-free splits, failure modes, permissions and tests are the rest of the iceberg, and they are most of my commits.',
+      title: 'I do the parts nobody sees',
+      text: 'A demo is the easy part. Most of the work is cleaning data, handling errors, setting permissions and writing tests, and I do that too.',
     },
     {
-      title: 'Measured, not guessed',
-      text: 'Ablations over opinions. If I claim a reranker helps, there is a run with it switched off. If I cannot explain a line, it does not ship.',
+      title: 'I test instead of guessing',
+      text: 'If I say something improves a result, I have run it with and without that change. I do not use code I cannot explain.',
     },
   ],
 
   fundamentals: [
-    { title: 'Linear regression by gradient descent', note: 'Slope and intercept updated by hand, no ML library', link: 'https://github.com/machthreetwo/LinearRegression_basic' },
-    { title: 'Neural networks from a single neuron', note: 'Inputs · weights + bias, then a layer, then up', link: null },
-    { title: 'Data structures and algorithms in C++', note: 'A running log, basics to advanced', link: 'https://github.com/machthreetwo/DSA' },
-    { title: 'A procedural MiG-25', note: 'The aircraft on this page, generated from published dimensions', link: null },
+    { title: 'Linear regression by gradient descent', note: 'Written by hand, without a machine learning library', link: 'https://github.com/machthreetwo/LinearRegression_basic' },
+    { title: 'Neural networks, starting from one neuron', note: 'Built up step by step without a framework', link: null },
+    { title: 'Data structures and algorithms in C++', note: 'My practice log, from basics to advanced', link: 'https://github.com/machthreetwo/DSA' },
+    { title: 'The 3D aircraft on this page', note: 'Generated by a Python script from real measurements', link: null },
   ],
 
   projects: [
@@ -111,7 +107,7 @@ export const content = {
       title: 'Helios',
       kind: 'Heliophysics · Data',
       description:
-        'Solar flare prediction from SDO/HMI SHARP parameters. 202,297 labelled hourly records over 1,292 active regions, 18 physics features, split by region so nothing leaks between train and test.',
+        'A dataset for predicting solar flares from NASA satellite measurements. 202,297 labelled hourly records across 1,292 sunspot regions, with training and test data kept strictly separate.',
       tags: ['JSOC', 'HEK', 'pandas', 'pytest'],
       link: 'https://github.com/machthreetwo/helios',
     },
@@ -119,7 +115,7 @@ export const content = {
       title: 'Legal RAG',
       kind: 'Legal-tech · Retrieval',
       description:
-        'Retrieval over Indian Supreme Court judgments. FAISS and BM25 hybrid search, cross-encoder reranking and Llama 3.1 on Groq, with ablation studies for each stage.',
+        'Ask questions about Indian Supreme Court judgments and get answers with sources. It combines keyword and meaning-based search, and I measured how much each step helps.',
       tags: ['FAISS', 'BM25', 'Reranking', 'Groq'],
       link: 'https://github.com/machthreetwo/Nyaay',
     },
@@ -127,7 +123,7 @@ export const content = {
       title: 'OmniResol',
       kind: 'Gov-tech · Agents',
       description:
-        'Seven ML agents triage complaints for public sector banks — emotion, severity, root cause and escalation — orchestrated with LangGraph over a Kafka-fed pipeline.',
+        'Sorts customer complaints for public sector banks. Seven AI agents read each complaint and work out its urgency, cause and who should handle it.',
       tags: ['LangGraph', 'Kafka', 'Redis', 'PostgreSQL'],
       link: 'https://github.com/machthreetwo/UCCD',
       badge: 'DFS / AI-CSPARC Hackathon 2026',
@@ -136,7 +132,7 @@ export const content = {
       title: 'InsideX',
       kind: 'Fintech · RAG',
       description:
-        'Stock research copilot. Live market news is condensed into a five-point brief, and a RAG chat answers follow-ups with sources.',
+        'A stock research assistant. It summarises live market news into five points and answers follow-up questions with sources.',
       tags: ['FastAPI', 'Pathway', 'Chroma', 'React'],
       link: 'https://github.com/machthreetwo/INSIDEX-FULL',
       badge: 'Top 10 · IIT Ropar × Pathway',
@@ -145,7 +141,7 @@ export const content = {
       title: 'Claim Defender',
       kind: 'Insurtech · Document AI',
       description:
-        'Photograph health-insurance documents and get the chance of rejection, with the clause behind each flag. IRDAI rules are checked directly; insurer terms are retrieved with RAG.',
+        'Take photos of your health-insurance documents and it estimates how likely the claim is to be rejected, and which rule is the reason.',
       tags: ['FastAPI', 'OCR', 'Two-tier RAG'],
       link: 'https://github.com/machthreetwo/Claim_defender_backend',
     },
@@ -153,7 +149,7 @@ export const content = {
       title: 'Astranet',
       kind: 'Space · Mobile',
       description:
-        'Flutter app for spotting celestial objects: camera capture with an AI mode, detection history and a mission-control dashboard.',
+        'A mobile app for identifying objects in the night sky with your camera, with a history of what you have found.',
       tags: ['Flutter', 'FastAPI', 'fl_chart'],
       link: 'https://github.com/machthreetwo/Astranet_app',
     },

@@ -76,8 +76,8 @@ function Streaks() {
 
   useFrame((_, dt) => {
     const mach = clamp01(story.current) * 3.2
-    travel.current += dt * (8 + mach * 55)
-    const len = 0.6 + mach * 3.2
+    travel.current += dt * (8 + mach * 30)
+    const len = 0.6 + mach * 1.6
     seeds.forEach((s, i) => {
       const x = BOX.x / 2 - ((s.x + travel.current * s.speed) % BOX.x)
       dummy.position.set(x, s.y, s.z)
@@ -127,7 +127,7 @@ export default function Foxbat() {
     const k = 1 - Math.exp(-dt * 3)
     const b = body.current
     // Climb angle grows with the story; pointer adds a little bank.
-    const pitch = THREE.MathUtils.degToRad(3 + 9 * p) + Math.sin(t * 0.7) * 0.012
+    const pitch = THREE.MathUtils.degToRad(3 + 4 * p) + Math.sin(t * 0.7) * 0.012
     const roll = pointer.x * 0.16 + Math.sin(t * 0.5) * 0.03
     b.rotation.z += (pitch - b.rotation.z) * k
     b.rotation.x += (roll - b.rotation.x) * k

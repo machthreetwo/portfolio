@@ -10,7 +10,7 @@
   --series-1: #e05a1f;
   --series-2: #4f8be0;
   --gutter: clamp(18px, 6vw, 96px);
-  --display: 'Big Shoulders Display', 'Arial Narrow', system-ui, sans-serif;
+  --display: 'Schibsted Grotesk', system-ui, sans-serif;
   --body: 'Schibsted Grotesk', system-ui, sans-serif;
   --mono: 'Martian Mono', ui-monospace, monospace;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -69,17 +69,11 @@ ol {
 h1,
 h2,
 h3 {
-  font-family: var(--display);
-  font-weight: 800;
-  text-transform: uppercase;
-  line-height: 0.95;
-  letter-spacing: 0.005em;
+  font-family: var(--body);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
-}
-
-.hollow {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--fg);
 }
 
 .eyebrow {
@@ -181,14 +175,12 @@ h3 {
 }
 
 .monogram {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-  padding: 2px 8px 1px;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 4px 7px;
   background: var(--accent);
   color: #0b0b0d;
-  transform: skewX(-10deg);
 }
 
 /* ───────────── Scroll story overlay ───────────── */
@@ -201,7 +193,7 @@ h3 {
 }
 
 #story {
-  height: 520vh;
+  height: 380vh;
 }
 
 .progress {
@@ -243,50 +235,19 @@ h3 {
   bottom: clamp(96px, 16vh, 170px);
 }
 
-.panel-final {
-  bottom: clamp(96px, 15vh, 160px);
-  max-width: min(600px, calc(100vw - 2 * var(--gutter)));
-}
-
-.panel-final h2.big {
-  font-size: clamp(2.8rem, 6vw, 5.2rem);
-}
-
 .panel h1 {
-  font-size: clamp(4rem, 10.5vw, 9.5rem);
-  line-height: 0.86;
-}
-
-.panel h1 .hollow {
-  display: block;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 1.02;
 }
 
 .panel h2 {
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
-}
-
-h2.big {
-  font-size: clamp(3rem, 7.4vw, 6.6rem);
-  line-height: 0.9;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
 }
 
 .lede {
   font-size: clamp(1rem, 1.25vw, 1.15rem);
   color: #c9d0dc;
   max-width: 50ch;
-}
-
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 7px 12px;
-  border: 1px solid var(--line);
-  background: rgba(13, 17, 23, 0.6);
 }
 
 .scroll-cue {
@@ -310,7 +271,7 @@ h2.big {
 
 .specs {
   display: grid;
-  grid-template-columns: repeat(4, auto);
+  grid-template-columns: repeat(3, auto);
   justify-content: start;
   gap: 0 28px;
   padding-top: 16px;
@@ -326,10 +287,9 @@ h2.big {
 }
 
 .specs dd {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 1.7rem;
-  line-height: 1.2;
+  font-weight: 600;
+  font-size: 1.15rem;
+  line-height: 1.5;
 }
 
 .actions {
@@ -366,83 +326,28 @@ h2.big {
   border-color: #ff8347;
 }
 
-/* Flight HUD, bottom right. */
+/* Small speed readout, bottom right. */
 .hud {
   position: absolute;
   right: var(--gutter);
   bottom: clamp(22px, 5vh, 44px);
   display: flex;
-  align-items: flex-end;
-  gap: 22px;
+  align-items: baseline;
+  gap: 10px;
   font-family: var(--mono);
-  text-transform: uppercase;
-}
-
-.hud-cell {
-  display: flex;
-  flex-direction: column;
+  color: var(--muted);
 }
 
 .hud-label {
-  font-size: 0.6rem;
+  font-size: 0.62rem;
   letter-spacing: 0.12em;
-  color: var(--muted);
+  text-transform: uppercase;
 }
 
 .hud-value {
-  font-size: 1.9rem;
-  font-weight: 500;
+  font-size: 1rem;
   font-variant-numeric: tabular-nums;
-  line-height: 1.1;
-  min-width: 4.2ch;
-  transition: color 0.3s;
-}
-
-.hud-value.small {
-  font-size: 1.1rem;
-  min-width: 5ch;
-  padding-bottom: 4px;
-}
-
-.hud.supersonic .hud-value:not(.small) {
-  color: var(--accent);
-}
-
-.hud-stage {
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-  padding: 0 0 9px 16px;
-  border-left: 1px solid var(--line);
-  min-width: 14ch;
-}
-
-/* Shock ring fired as Mach passes 1. */
-.shock {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 40vmin;
-  height: 40vmin;
-  margin: -20vmin 0 0 -20vmin;
-  border-radius: 50%;
-  border: 2px solid rgba(238, 241, 246, 0.7);
-  opacity: 0;
-}
-
-.shock.boom {
-  animation: boom 0.9s var(--ease-out);
-}
-
-@keyframes boom {
-  from {
-    opacity: 0.8;
-    transform: scale(0.2);
-  }
-  to {
-    opacity: 0;
-    transform: scale(4);
-  }
+  color: var(--fg);
 }
 
 /* ───────────── Loader ───────────── */
@@ -470,35 +375,8 @@ h2.big {
   text-transform: uppercase;
 }
 
-.loader-mono {
-  display: inline-block;
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 2.2rem;
-  padding: 0 12px;
-  background: var(--accent);
-  color: #0b0b0d;
-  transform: skewX(-10deg);
-}
-
-.loader-lines {
-  margin: 26px 0;
-  display: grid;
-  gap: 8px;
-  color: var(--muted);
-}
-
-.loader-lines li {
-  opacity: 0.25;
-  transition: opacity 0.3s, color 0.3s;
-}
-
-.loader-lines li.on {
-  opacity: 1;
-  color: var(--fg);
-}
-
 .loader-foot {
+  margin-top: 14px;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -539,7 +417,7 @@ main {
 }
 
 .page > h2 {
-  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+  font-size: clamp(2rem, 4vw, 3.2rem);
   margin-top: 14px;
 }
 
@@ -650,11 +528,11 @@ a:hover .arrow {
 }
 
 .flag-main h3 {
-  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
 }
 
 .flag-slim .flag-main h3 {
-  font-size: clamp(2.1rem, 4.4vw, 3.8rem);
+  font-size: clamp(1.7rem, 2.8vw, 2.3rem);
 }
 
 .flag-summary {
@@ -861,7 +739,7 @@ a:hover .arrow {
 }
 
 .principles h3 {
-  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  font-size: 1.35rem;
   margin: 14px 0 12px;
 }
 
@@ -939,7 +817,7 @@ a:hover .arrow {
 }
 
 .card h3 {
-  font-size: 2.2rem;
+  font-size: 1.5rem;
 }
 
 .card > p {
@@ -957,40 +835,15 @@ a:hover .arrow {
   color: var(--accent);
 }
 
-/* ───────────── Ticker ───────────── */
-
-.ticker {
-  background: var(--bg);
-  border-top: 1px solid var(--line);
-  overflow: hidden;
-  padding: 26px 0;
+.tags-large {
+  margin-top: 20px;
+  gap: 8px;
 }
 
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 36s linear infinite;
-}
-
-.ticker-item {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  text-transform: uppercase;
-  line-height: 1;
-  padding-right: 0.7em;
-  white-space: nowrap;
-}
-
-.ticker-item.alt {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--muted);
-}
-
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
-  }
+.tags-large li {
+  font-size: 0.8rem;
+  padding: 8px 12px;
+  color: var(--fg);
 }
 
 /* ───────────── Awards ───────────── */
@@ -1010,11 +863,8 @@ a:hover .arrow {
 }
 
 .award-place {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 2rem;
-  line-height: 1;
-  text-transform: uppercase;
+  font-family: var(--mono);
+  font-size: 0.9rem;
   color: var(--accent);
 }
 
@@ -1028,10 +878,6 @@ a:hover .arrow {
 }
 
 /* ───────────── Contact ───────────── */
-
-.contact h2.big {
-  margin-top: 16px;
-}
 
 .email {
   display: inline-block;
@@ -1112,38 +958,20 @@ footer {
     bottom: 112px;
   }
 
-  .panel h1 {
-    font-size: clamp(3.4rem, 17vw, 6rem);
-  }
 
   .scroll-cue {
     display: none;
   }
 
-  .specs {
-    grid-template-columns: repeat(2, auto);
-    gap: 10px 28px;
-  }
 
   .hud {
     left: var(--gutter);
     right: auto;
     bottom: 22px;
-    gap: 16px;
   }
 
-  .hud-value {
-    font-size: 1.4rem;
-  }
 
-  .hud-value.small {
-    font-size: 0.95rem;
-    padding-bottom: 2px;
-  }
 
-  .hud-stage {
-    padding-bottom: 5px;
-  }
 
   .flag-head {
     flex-wrap: wrap;
@@ -1175,9 +1003,7 @@ footer {
     transition: none;
   }
 
-  .ticker-track,
-  .dot,
-  .shock.boom {
+  .dot {
     animation: none;
   }
 }

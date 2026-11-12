@@ -1,6 +1,6 @@
 # Portfolio
 
-A scroll-driven 3D portfolio built around a MiG-25 Foxbat: scrolling climbs the aircraft from take-off to Mach 3.2, then the page opens into current builds, method and earlier work.
+A scroll-driven 3D portfolio built around a MiG-25 Foxbat: scrolling climbs the aircraft from take-off to Mach 3.2, then the page opens into current projects, approach and other work.
 
 Built with Vite, React, React Three Fiber, drei, GSAP ScrollTrigger and Lenis. Live at [machthreetwo.tech](https://machthreetwo.tech).
 
@@ -17,9 +17,9 @@ All copy lives in **`src/content.js`**: hero text, the three flagship builds (wi
 
 ## Features
 
-- Scroll story with four camera shots of the aircraft, a Mach and altitude HUD, and a shock ring at Mach 1
+- Short scroll story with three camera shots of the aircraft and a small Mach readout
 - Afterburners and speed streaks that follow scroll progress; the sky darkens with altitude
-- Flagship builds shown as an iceberg: what the user sees, then the engineering underneath
+- Current projects shown in two parts: what you see, then what is underneath
 - A live lap-time chart for PitWall, computed in the browser from a small tyre model
 - Responsive camera: every shot declares what must stay in frame, and portrait screens get their own framing
 
