@@ -7,6 +7,8 @@
   --muted: #8b94a6;
   --accent: #ff6a2b;
   --line: rgba(190, 210, 255, 0.11);
+  --line-strong: rgba(190, 210, 255, 0.22);
+  --text: #cdd4df;
   --series-1: #e05a1f;
   --series-2: #4f8be0;
   --gutter: clamp(18px, 6vw, 96px);
@@ -77,12 +79,23 @@ h3 {
 }
 
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--accent);
+}
+
+.eyebrow::before {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
 }
 
 .eyebrow.muted {
@@ -224,6 +237,7 @@ h3 {
 }
 
 .panel-hero {
+  max-width: min(780px, calc(100vw - 2 * var(--gutter)));
   top: 50%;
   translate: 0 -50%;
   opacity: 1;
@@ -236,8 +250,9 @@ h3 {
 }
 
 .panel h1 {
-  font-size: clamp(2.8rem, 6vw, 5rem);
-  line-height: 1.02;
+  font-size: clamp(3.1rem, 6.4vw, 5.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
 
 .panel h2 {
@@ -245,9 +260,9 @@ h3 {
 }
 
 .lede {
-  font-size: clamp(1rem, 1.25vw, 1.15rem);
-  color: #c9d0dc;
-  max-width: 50ch;
+  font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+  color: var(--text);
+  max-width: min(50ch, 520px, 40vw);
 }
 
 .scroll-cue {
@@ -407,9 +422,20 @@ main {
 }
 
 .page {
+  position: relative;
   background: var(--bg);
   padding: clamp(80px, 12vw, 150px) var(--gutter);
   border-top: 1px solid var(--line);
+}
+
+.page::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: var(--gutter);
+  width: 56px;
+  height: 1px;
+  background: var(--accent);
 }
 
 .page-tight {
@@ -417,15 +443,16 @@ main {
 }
 
 .page > h2 {
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  margin-top: 14px;
+  font-size: clamp(2.3rem, 4.8vw, 4rem);
+  letter-spacing: -0.03em;
+  margin-top: 16px;
 }
 
 .section-lede {
-  margin-top: 18px;
+  margin-top: 20px;
   max-width: 58ch;
   color: var(--muted);
-  font-size: 1.05rem;
+  font-size: 1.1rem;
 }
 
 .reveal {
@@ -449,8 +476,9 @@ main {
   font-family: var(--mono);
   font-size: 0.64rem;
   letter-spacing: 0.04em;
-  padding: 4px 8px;
+  padding: 5px 9px;
   border: 1px solid var(--line);
+  background: rgba(190, 210, 255, 0.025);
   color: #b4bccb;
 }
 
@@ -464,6 +492,7 @@ a:hover .arrow {
 }
 
 .text-link {
+  transition: color 0.2s, gap 0.25s var(--ease-out);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -477,10 +506,50 @@ a:hover .arrow {
 
 /* ───────────── Flagship builds ───────────── */
 
+.text-link:hover {
+  color: var(--accent);
+}
+
 .flag {
+  position: relative;
   margin-top: clamp(40px, 6vw, 72px);
-  background: var(--panel);
+  background: linear-gradient(180deg, rgba(190, 210, 255, 0.035), rgba(190, 210, 255, 0) 220px), var(--panel);
   border: 1px solid var(--line);
+  transition: border-color 0.3s;
+}
+
+.flag:hover {
+  border-color: var(--line-strong);
+}
+
+/* Corner marks, top left and bottom right. */
+.flag::before,
+.flag::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.flag::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+}
+
+.flag::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid var(--accent);
+  border-bottom: 1px solid var(--accent);
+}
+
+/* No. 01 gets a faint afterburner glow. */
+article.flag:first-of-type {
+  border-color: rgba(255, 106, 43, 0.28);
+  box-shadow: 0 40px 120px -60px rgba(255, 106, 43, 0.45);
 }
 
 .flag-head {
@@ -498,6 +567,7 @@ a:hover .arrow {
 
 .flag-num {
   color: var(--accent);
+  font-size: 0.8rem;
 }
 
 .flag-status {
@@ -528,7 +598,8 @@ a:hover .arrow {
 }
 
 .flag-main h3 {
-  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  font-size: clamp(2.1rem, 3.8vw, 3.2rem);
+  letter-spacing: -0.03em;
 }
 
 .flag-slim .flag-main h3 {
@@ -536,8 +607,8 @@ a:hover .arrow {
 }
 
 .flag-summary {
-  font-size: 1.08rem;
-  color: #c9d0dc;
+  font-size: 1.1rem;
+  color: var(--text);
   max-width: 56ch;
 }
 
@@ -560,6 +631,7 @@ a:hover .arrow {
 
 .berg-surface {
   min-height: 60px;
+  font-size: 1.05rem;
   font-weight: 500;
 }
 
@@ -572,7 +644,7 @@ a:hover .arrow {
 .berg-list {
   counter-reset: depth;
   display: grid;
-  gap: 16px;
+  gap: 18px;
   margin-top: 12px;
 }
 
@@ -594,12 +666,12 @@ a:hover .arrow {
 
 .berg-list h4 {
   font-family: var(--body);
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 600;
 }
 
 .berg-list p {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   color: var(--muted);
   margin-top: 2px;
 }
@@ -721,26 +793,63 @@ a:hover .arrow {
 .principles {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
   margin-top: clamp(36px, 5vw, 60px);
-  background: var(--line);
-  border: 1px solid var(--line);
+}
+
+/* Cell borders drawn on the cells, so nothing shows before they fade in. */
+.principles,
+.grid {
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+}
+
+.principles li,
+.grid .card {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.principles li,
+.card {
+  position: relative;
 }
 
 .principles li {
   background: var(--bg);
-  padding: clamp(22px, 3vw, 36px);
+  padding: clamp(24px, 3.2vw, 40px);
+  transition: background 0.25s;
+}
+
+.principles li:hover {
+  background: var(--panel);
+}
+
+.principles li::before,
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.principles li:hover::before,
+.card:hover::before {
+  transform: scaleX(1);
 }
 
 .principle-num {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.78rem;
   color: var(--accent);
 }
 
 .principles h3 {
-  font-size: 1.35rem;
-  margin: 14px 0 12px;
+  font-size: 1.45rem;
+  margin: 16px 0 12px;
 }
 
 .principles p {
@@ -773,7 +882,7 @@ a:hover .arrow {
 
 .row-title {
   font-weight: 600;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
 
 .row-note {
@@ -786,10 +895,7 @@ a:hover .arrow {
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
-  gap: 1px;
   margin-top: clamp(36px, 5vw, 60px);
-  background: var(--line);
-  border: 1px solid var(--line);
 }
 
 .card {
@@ -817,7 +923,17 @@ a:hover .arrow {
 }
 
 .card h3 {
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
+  transition: color 0.2s;
+}
+
+.card:hover h3 {
+  color: #fff;
+}
+
+.card:hover .arrow {
+  color: var(--accent);
 }
 
 .card > p {
@@ -864,13 +980,13 @@ a:hover .arrow {
 
 .award-place {
   font-family: var(--mono);
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--accent);
 }
 
 .award-title {
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.15rem;
 }
 
 .award-where {
@@ -879,37 +995,52 @@ a:hover .arrow {
 
 /* ───────────── Contact ───────────── */
 
+.contact > h2 {
+  font-size: clamp(2.8rem, 8vw, 6.5rem);
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+}
+
 .email {
   display: inline-block;
-  margin-top: 36px;
-  font-family: var(--mono);
-  font-size: clamp(1rem, 2.2vw, 1.5rem);
-  padding-bottom: 6px;
+  margin-top: 40px;
+  font-size: clamp(1.35rem, 3.4vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  padding-bottom: 8px;
   border-bottom: 2px solid var(--accent);
   overflow-wrap: anywhere;
+  transition: color 0.2s;
+}
+
+.email:hover {
+  color: var(--accent);
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 28px;
+  gap: 12px;
+  margin-top: 36px;
 }
 
 .links a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  padding: 13px 18px;
+  border: 1px solid var(--line-strong);
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
-  transition: color 0.2s;
+  color: var(--fg);
+  transition: border-color 0.2s, color 0.2s;
 }
 
 .links a:hover {
-  color: var(--fg);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 footer {
@@ -961,6 +1092,10 @@ footer {
 
   .scroll-cue {
     display: none;
+  }
+
+  .lede {
+    max-width: 50ch;
   }
 
 

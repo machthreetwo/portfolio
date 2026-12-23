@@ -24,9 +24,26 @@ export const content = {
     ],
   },
 
-  // The three large case studies. `surface` is what a user sees;
+  // The large case studies, in page order (the first is No. 01). `surface` is what a user sees;
   // `below` is the engineering underneath it.
   flagships: [
+    {
+      id: 'mercury',
+      title: 'Mercury',
+      kind: 'Language models · From scratch',
+      status: 'In progress',
+      summary:
+        'A language model I am building from nothing in Python: first a tokenizer, then autograd, then a small Llama-style transformer, all trained on short children’s stories. Each step is scored against the one before it.',
+      surface: 'For now it writes nonsense stories one letter at a time. That is the starting point that every later model has to beat.',
+      below: [
+        ['Data', 'Reads the TinyStories validation set, 27,630 stories and 22.5 million characters, and splits it into separate stories.'],
+        ['Bigram model', 'Counts which character follows which across every story, with a marker for where a story starts and ends.'],
+        ['Sampling', 'Picks each next character at random, weighted by how often it followed the previous one, with a fixed seed so runs can be repeated.'],
+        ['Scoreboard', 'Every step is logged with its model, its data and its score on held-out text, so improvements are measured rather than guessed.'],
+      ],
+      tags: ['Python', 'From scratch', 'TinyStories'],
+      link: 'https://github.com/machthreetwo/mercury',
+    },
     {
       id: 'pitwall',
       title: 'PitWall',
@@ -48,15 +65,15 @@ export const content = {
       chart: true,
     },
     {
-      id: 'engine',
-      title: 'machthreetwo inference engine',
-      kind: 'Systems · ML runtime',
+      id: 'afterburner',
+      title: 'Afterburner',
+      kind: 'Systems · C++ · Inference',
       status: 'Just started',
       summary:
-        'A program that runs machine learning models, written from scratch. I started it in November 2026 and will add details here as it takes shape.',
+        'An inference engine in modern C++, which runs models that were already trained in Python. The goal is to run a small Llama-style language model on a CPU from one binary, using hand-written fast matrix multiplication (AVX2 and threads) and 8-bit weights.',
       surface: null,
       below: [],
-      tags: ['From scratch'],
+      tags: ['C++', 'CMake', 'AVX2', 'Docker'],
       link: null,
     },
     {
@@ -164,11 +181,10 @@ export const content = {
   ],
 
   contact: {
-    // Add the address you want public, e.g. 'you@example.com'.
-    email: '',
+    email: 'machthreetwo@gmail.com',
     links: [
       { label: 'GitHub', href: 'https://github.com/machthreetwo' },
-      // Add LinkedIn here: { label: 'LinkedIn', href: 'https://…' },
+      { label: 'LinkedIn', href: 'https://www.linkedin.com/in/akash-kumar-154606340/' },
     ],
   },
 }
